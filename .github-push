@@ -1,0 +1,18 @@
+#!/bin/bash
+# Quick push script using GitHub CLI
+# If you have a token, run: GITHUB_TOKEN=your_token ./github-push.sh
+# Otherwise, run: gh auth login (first time only), then: ./github-push.sh
+
+if [ -n "$GITHUB_TOKEN" ]; then
+    echo "$GITHUB_TOKEN" | gh auth login --with-token
+fi
+
+gh auth status > /dev/null 2>&1
+if [ $? -ne 0 ]; then
+    echo "Please authenticate with GitHub first:"
+    echo "  gh auth login"
+    exit 1
+fi
+
+git push -u origin main
+
